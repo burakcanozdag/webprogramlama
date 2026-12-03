@@ -26,6 +26,26 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-dark">@(User.FindFirst("AdSoyad")?.Value ?? User.Identity.Name)</span>
+                            </li>
+                            <li class="nav-item">
+                                <form method="post" asp-controller="Hesap" asp-action="Cikis">
+                                    <button class="btn btn-link nav-link text-dark" type="submit">Çıkış</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Giris">Giriş</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>

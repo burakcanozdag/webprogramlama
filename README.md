@@ -9,3 +9,7 @@ Web Programlama dersi proje ödevi. Veteriner kliniği için randevu ve hasta ta
 ## Veritabanı
 
 Kayıtlar SQLite dosyasında durur. Tablolar Entity Framework Core Code First ile oluşturulur. Klinik, hizmet, hekim, evcil hayvan, aşı ve randevu tabloları bu adımda eklendi.
+
+## Hesaplar
+
+Üç rol vardır: Admin, Veteriner ve Üye. Kayıt olan kişi üye olur. Admin hesabı uygulama açılınca hazır gelir: b241210097@sakarya.edu.tr / sau.
