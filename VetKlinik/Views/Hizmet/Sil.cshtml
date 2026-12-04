@@ -1,0 +1,21 @@
+@model Hizmet
+@{
+    ViewData["Title"] = "Hizmeti sil";
+    var randevuVar = ViewData["RandevuVar"] as bool? == true;
+}
+
+<div class="kart p-4">
+    <h1 class="h3">@Model.Ad silinsin mi?</h1>
+    @if (randevuVar)
+    {
+        <div class="alert alert-warning">Bu hizmetin randevusu var. Silinemez; düzenleme ekranından pasif yapılabilir.</div>
+        <a class="btn btn-success" asp-action="Index">Listeye dön</a>
+    }
+    else
+    {
+        <form method="post">
+            <button class="btn btn-danger" type="submit">Sil</button>
+            <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+        </form>
+    }
+</div>
