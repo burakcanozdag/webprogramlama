@@ -17,3 +17,7 @@ Kayıtlar SQLite dosyasında durur. Tablolar Entity Framework Core Code First il
 ## Klinik ve hizmetler
 
 Admin klinik adını, adresini ve çalışma saatlerini düzenler. Hizmetler süre ve ücretle eklenir, güncellenir ve silinir.
+
+## Hekimler
+
+Admin hekim ekler. Her hekimin giriş hesabı, uzmanlık alanı, verebildiği hizmetleri ve haftalık müsaitliği vardır. Randevu yalnız bu saatlere alınacaktır.

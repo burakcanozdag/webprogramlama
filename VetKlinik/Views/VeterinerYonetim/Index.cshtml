@@ -1,0 +1,32 @@
+@model List<VeterinerHekim>
+@{
+    ViewData["Title"] = "Hekimler";
+}
+
+<div class="sayfa-baslik">
+    <div>
+        <h1>Hekimler</h1>
+        <p>Her hekimin giriş hesabı, uzmanlığı, hizmeti ve müsaitliği vardır.</p>
+    </div>
+    <a class="btn btn-success" asp-action="Ekle">Yeni hekim</a>
+</div>
+<div class="kart tablo-kart">
+    <table class="table align-middle">
+        <thead><tr><th>Ad</th><th>E-posta</th><th>Uzmanlık</th><th>Durum</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var hekim in Model)
+        {
+            <tr>
+                <td>@hekim.AdSoyad</td>
+                <td>@hekim.Kullanici.Email</td>
+                <td>@string.Join(", ", hekim.Uzmanliklar.Select(u => UzmanlikYazisi.Yaz(u.Uzmanlik)))</td>
+                <td>@(hekim.Aktif ? "Aktif" : "Pasif")</td>
+                <td class="text-end">
+                    <a asp-action="Duzenle" asp-route-id="@hekim.Id">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@hekim.Id">Sil</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

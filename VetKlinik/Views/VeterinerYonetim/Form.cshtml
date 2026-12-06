@@ -1,0 +1,90 @@
+@model VeterinerFormModel
+@{
+    ViewData["Title"] = Model.Id == null ? "Hekim ekle" : "Hekimi düzenle";
+}
+
+<div class="kart p-4">
+    <h1 class="h3">@ViewData["Title"]</h1>
+    <form method="post" asp-action="@(Model.Id == null ? "Ekle" : "Duzenle")" asp-route-id="@Model.Id">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="AdSoyad" class="form-label"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Eposta" class="form-label"></label>
+                <input asp-for="Eposta" class="form-control" />
+                <span asp-validation-for="Eposta" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Sifre" class="form-label"></label>
+                <input asp-for="Sifre" class="form-control" />
+                @if (Model.Id != null)
+                {
+                    <div class="form-text">Boş bırakırsan şifre değişmez.</div>
+                }
+                <span asp-validation-for="Sifre" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Telefon" class="form-label"></label>
+                <input asp-for="Telefon" class="form-control" />
+            </div>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Aktif" class="form-check-input" />
+            <label asp-for="Aktif" class="form-check-label"></label>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="form-label">Uzmanlık</div>
+                @foreach (var uzmanlik in Enum.GetValues<UzmanlikAlani>())
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="Uzmanliklar" value="@uzmanlik" id="uz-@uzmanlik" checked="@Model.Uzmanliklar.Contains(uzmanlik)" />
+                        <label class="form-check-label" for="uz-@uzmanlik">@UzmanlikYazisi.Yaz(uzmanlik)</label>
+                    </div>
+                }
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="form-label">Verebildiği hizmetler</div>
+                @foreach (var hizmet in Model.HizmetSecenekleri)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="HizmetIdleri" value="@hizmet.Id" id="hz-@hizmet.Id" checked="@Model.HizmetIdleri.Contains(hizmet.Id)" />
+                        <label class="form-check-label" for="hz-@hizmet.Id">@hizmet.Ad</label>
+                    </div>
+                }
+            </div>
+        </div>
+        <h2 class="h5">Müsaitlik</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Gün</th><th>Çalışıyor</th><th>Başlangıç</th><th>Bitiş</th></tr></thead>
+                <tbody>
+                @for (var i = 0; i < Model.Gunler.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            @GunAdi.Yaz(Model.Gunler[i].Gun)
+                            <input type="hidden" asp-for="Gunler[i].Gun" />
+                        </td>
+                        <td><input asp-for="Gunler[i].Calisiyor" class="form-check-input" /></td>
+                        <td><input asp-for="Gunler[i].Baslangic" class="form-control" type="time" /></td>
+                        <td><input asp-for="Gunler[i].Bitis" class="form-control" type="time" /></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <button class="btn btn-success" type="submit">Kaydet</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
