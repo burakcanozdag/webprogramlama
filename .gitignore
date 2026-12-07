@@ -486,3 +486,7 @@ $RECYCLE.BIN/
 *.db-shm
 *.db-wal
 
+
+VetKlinik/wwwroot/uploads/hayvanlar/*
+!VetKlinik/wwwroot/uploads/hayvanlar/.gitkeep
+

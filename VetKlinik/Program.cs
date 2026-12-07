@@ -25,6 +25,7 @@ builder.Services.AddIdentity<UygulamaKullanicisi, IdentityRole>(secenek =>
 
 builder.Services.AddScoped<IUserClaimsPrincipalFactory<UygulamaKullanicisi>, UygulamaClaimleri>();
 builder.Services.AddScoped<RolTohumu>();
+builder.Services.AddScoped<VetKlinik.Services.ErisimServisi>();
 builder.Services.ConfigureApplicationCookie(secenek =>
 {
     secenek.LoginPath = "/Hesap/Giris";
@@ -49,6 +50,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication();

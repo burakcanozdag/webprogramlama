@@ -1,0 +1,72 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = Model.Ad;
+}
+
+<div class="sayfa-baslik">
+    <div>
+        <h1>@Model.Ad</h1>
+        <p>@Model.Tur · @Model.Irk · @YasHesabi.Yaz(Model.DogumTarihi) · @Model.Kilo.ToString("0.##") kg</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-success" asp-action="Duzenle" asp-route-id="@Model.Id">Düzenle</a>
+        <a class="btn btn-outline-danger" asp-action="Sil" asp-route-id="@Model.Id">Sil</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="kart p-3">
+            @if (!string.IsNullOrEmpty(Model.FotografYolu))
+            {
+                <img class="img-fluid rounded mb-3" src="@Model.FotografYolu" alt="@Model.Ad" />
+            }
+            <p><strong>Doğum:</strong> @Model.DogumTarihi.ToString("dd.MM.yyyy")</p>
+            <p><strong>Not:</strong> @(string.IsNullOrWhiteSpace(Model.Notlar) ? "—" : Model.Notlar)</p>
+            <a class="btn btn-success btn-sm" asp-controller="AsiKaydi" asp-action="Ekle" asp-route-hayvanId="@Model.Id">Aşı ekle</a>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="kart tablo-kart mb-3">
+            <div class="p-3"><h2 class="h5 mb-0">Aşı kayıtları</h2></div>
+            <table class="table">
+                <thead><tr><th>Aşı</th><th>Tarih</th><th>Sonraki doz</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var asi in Model.Asilar.OrderByDescending(a => a.YapildigiTarih))
+                {
+                    <tr>
+                        <td>@asi.AsiAdi</td>
+                        <td>@asi.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                        <td>@(asi.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "—")</td>
+                        <td class="text-end">
+                            <a asp-controller="AsiKaydi" asp-action="Duzenle" asp-route-id="@asi.Id">Düzenle</a>
+                            <a asp-controller="AsiKaydi" asp-action="Sil" asp-route-id="@asi.Id">Sil</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            @if (Model.Asilar.Count == 0)
+            {
+                <p class="px-3 text-secondary">Aşı kaydı yok.</p>
+            }
+        </div>
+        <div class="kart tablo-kart">
+            <div class="p-3"><h2 class="h5 mb-0">Randevular</h2></div>
+            <table class="table">
+                <thead><tr><th>Tarih</th><th>Hizmet</th><th>Hekim</th><th>Durum</th></tr></thead>
+                <tbody>
+                @foreach (var randevu in Model.Randevular.OrderByDescending(r => r.Baslangic))
+                {
+                    <tr>
+                        <td>@randevu.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@randevu.Hizmet.Ad</td>
+                        <td>@randevu.VeterinerHekim.AdSoyad</td>
+                        <td><span class="badge @DurumGorunumu.Sinif(randevu.Durum)">@DurumGorunumu.Yazi(randevu.Durum)</span></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

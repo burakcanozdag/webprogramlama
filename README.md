@@ -21,3 +21,7 @@ Admin klinik adını, adresini ve çalışma saatlerini düzenler. Hizmetler sü
 ## Hekimler
 
 Admin hekim ekler. Her hekimin giriş hesabı, uzmanlık alanı, verebildiği hizmetleri ve haftalık müsaitliği vardır. Randevu yalnız bu saatlere alınacaktır.
+
+## Evcil hayvan ve aşı
+
+Üye birden fazla evcil hayvan kaydeder. Tür, ırk, doğum tarihi, kilo ve isteğe bağlı fotoğraf tutulur. Her hayvanın aşı adı, yapıldığı tarih ve sonraki doz tarihi vardır. Üye başka bir üyenin hayvanını göremez.

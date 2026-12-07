@@ -1,0 +1,47 @@
+@model List<EvcilHayvan>
+@{
+    ViewData["Title"] = "Evcil hayvanlar";
+}
+
+<div class="sayfa-baslik">
+    <div>
+        <h1>Evcil hayvanlar</h1>
+        <p>@(User.IsInRole("Admin") ? "Klinikte kayıtlı hayvanlar." : "Sana ait kayıtlar.")</p>
+    </div>
+    <a class="btn btn-success" asp-action="Ekle">Yeni hayvan</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="kart bos-durum">Henüz evcil hayvan yok.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var hayvan in Model)
+        {
+            <div class="col-md-6">
+                <article class="kart p-3 d-flex gap-3">
+                    @if (!string.IsNullOrEmpty(hayvan.FotografYolu))
+                    {
+                        <img class="hayvan-foto" src="@hayvan.FotografYolu" alt="@hayvan.Ad" />
+                    }
+                    else
+                    {
+                        <div class="hayvan-yok">@hayvan.Ad[0]</div>
+                    }
+                    <div>
+                        <h2 class="h5 mb-1">@hayvan.Ad</h2>
+                        <p class="mb-1">@hayvan.Tur · @hayvan.Irk</p>
+                        <p class="mb-2 text-secondary">@YasHesabi.Yaz(hayvan.DogumTarihi) · @hayvan.Kilo.ToString("0.##") kg</p>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <p class="small text-secondary mb-2">Sahip: @hayvan.Sahip.AdSoyad</p>
+                        }
+                        <a class="btn btn-sm btn-outline-success" asp-action="Detay" asp-route-id="@hayvan.Id">Kartı aç</a>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+}
