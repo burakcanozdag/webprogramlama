@@ -1,0 +1,12 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu";
+}
+
+<h1 class="h3">@Model.EvcilHayvan.Ad · @Model.Hizmet.Ad</h1>
+<p>@Model.Baslangic.ToString("dd.MM.yyyy HH:mm") – @Model.Bitis.ToString("HH:mm")</p>
+<p><strong>Hekim:</strong> @Model.VeterinerHekim.AdSoyad</p>
+<p><strong>Süre:</strong> @Model.SureDakika dakika</p>
+<p><strong>Ücret:</strong> @Model.Ucret.ToString("0.00") TL</p>
+<p><strong>Durum:</strong> @DurumGorunumu.Yazi(Model.Durum)</p>
+<a class="btn btn-link" asp-action="Index">Listeye dön</a>

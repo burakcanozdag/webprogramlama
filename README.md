@@ -25,3 +25,7 @@ Admin hekim ekler. Her hekimin giriş hesabı, uzmanlık alanı, verebildiği hi
 ## Evcil hayvan ve aşı
 
 Üye birden fazla evcil hayvan kaydeder. Tür, ırk, doğum tarihi, kilo ve isteğe bağlı fotoğraf tutulur. Her hayvanın aşı adı, yapıldığı tarih ve sonraki doz tarihi vardır. Üye başka bir üyenin hayvanını göremez.
+
+## Randevu
+
+Üye hayvanını, hizmeti ve tarihi seçer. Sistem hekimin müsaitliğini ve hizmet süresini hesaba katarak boş saatleri gösterir. Dolu saate randevu alınamaz. Yeni randevu Bekliyor durumunda oluşur.

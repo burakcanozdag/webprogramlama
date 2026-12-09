@@ -1,0 +1,73 @@
+@model RandevuOlusturModel
+@{
+    ViewData["Title"] = "Randevu al";
+}
+
+<h1 class="h3">Randevu al</h1>
+<p>Uygun saatler hekimin müsaitliğine ve hizmet süresine göre hesaplanır. Dolu saat listede görünmez.</p>
+
+<form method="get">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="HayvanId" class="form-label"></label>
+            <select asp-for="HayvanId" class="form-select">
+                <option value="">Seçin</option>
+                @foreach (var hayvan in Model.Hayvanlar)
+                {
+                    <option value="@hayvan.Id">@hayvan.Ad (@hayvan.Tur)</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="HizmetId" class="form-label"></label>
+            <select asp-for="HizmetId" class="form-select">
+                <option value="">Seçin</option>
+                @foreach (var hizmet in Model.Hizmetler)
+                {
+                    <option value="@hizmet.Id">@hizmet.Ad · @hizmet.SureDakika dk</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="Tarih" class="form-label"></label>
+            <input asp-for="Tarih" class="form-control" type="date" />
+        </div>
+    </div>
+    <button class="btn btn-outline-primary mb-3" type="submit">Uygun saatleri getir</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SaatHatasi))
+{
+    <div class="alert alert-danger">@Model.SaatHatasi</div>
+}
+else if (Model.HizmetId != null && Model.Tarih != null && Model.Uygunlar.Count == 0)
+{
+    <div class="alert alert-warning">Bu tarihte uygun saat yok.</div>
+}
+
+@if (Model.Uygunlar.Count > 0)
+{
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="HayvanId" />
+        <input type="hidden" asp-for="HizmetId" />
+        <input type="hidden" asp-for="Tarih" />
+        @foreach (var hekim in Model.Uygunlar)
+        {
+            <div class="border rounded p-3 mb-2">
+                <h2 class="h6">@hekim.AdSoyad</h2>
+                <p class="small text-secondary">@hekim.Uzmanliklar</p>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var saat in hekim.Saatler)
+                    {
+                        var deger = hekim.VeterinerId + "|" + saat;
+                        var id = "s" + hekim.VeterinerId + saat.Replace(":", "");
+                        <input class="btn-check" type="radio" name="Secim" id="@id" value="@deger" required />
+                        <label class="btn btn-outline-primary" for="@id">@saat</label>
+                    }
+                </div>
+            </div>
+        }
+        <button class="btn btn-primary" type="submit">Randevuyu oluştur</button>
+    </form>
+}

@@ -40,6 +40,15 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-controller="EvcilHayvan" asp-action="Index">Hayvanlarım</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Randevu" asp-action="Index">Randevular</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Uye"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Randevu" asp-action="Olustur">Randevu al</a>
+                            </li>
                         }
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
