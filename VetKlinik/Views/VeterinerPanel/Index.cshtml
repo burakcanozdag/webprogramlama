@@ -1,0 +1,37 @@
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Hekim paneli";
+    var secili = ViewData["Durum"] as RandevuDurumu?;
+}
+
+<div class="sayfa-baslik">
+    <div>
+        <h1>Randevu işlemleri</h1>
+        <p>Onay, red ve muayene notu.</p>
+    </div>
+</div>
+<div class="mb-3 d-flex gap-2 flex-wrap">
+    <a class="btn btn-sm @(secili == null ? "btn-success" : "btn-outline-success")" asp-action="Index">Tümü</a>
+    @foreach (var durum in new[] { RandevuDurumu.Bekliyor, RandevuDurumu.Onaylandi, RandevuDurumu.Tamamlandi, RandevuDurumu.Reddedildi })
+    {
+        <a class="btn btn-sm @(secili == durum ? "btn-success" : "btn-outline-success")" asp-action="Index" asp-route-durum="@durum">@DurumGorunumu.Yazi(durum)</a>
+    }
+</div>
+<div class="kart tablo-kart">
+    <table class="table align-middle">
+        <thead><tr><th>Tarih</th><th>Hayvan</th><th>Hizmet</th><th>Hekim</th><th>Durum</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var randevu in Model)
+        {
+            <tr>
+                <td>@randevu.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@randevu.EvcilHayvan.Ad</td>
+                <td>@randevu.Hizmet.Ad</td>
+                <td>@randevu.VeterinerHekim.AdSoyad</td>
+                <td><span class="badge @DurumGorunumu.Sinif(randevu.Durum)">@DurumGorunumu.Yazi(randevu.Durum)</span></td>
+                <td class="text-end"><a asp-controller="Randevu" asp-action="Detay" asp-route-id="@randevu.Id">Aç</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

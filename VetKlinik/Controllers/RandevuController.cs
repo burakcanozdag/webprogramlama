@@ -9,7 +9,7 @@ using VetKlinik.ViewModels;
 
 namespace VetKlinik.Controllers;
 
-[Authorize(Roles = "Uye,Admin")]
+[Authorize]
 public class RandevuController : Controller
 {
     private readonly UygulamaDbContext _db;
@@ -90,6 +90,16 @@ public class RandevuController : Controller
 
         TempData["Basari"] = sonuc.Mesaj;
         return RedirectToAction(nameof(Detay), new { id = sonuc.Id });
+    }
+
+    [Authorize(Roles = "Uye")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Iptal(int id)
+    {
+        var sonuc = await _randevu.IptalAsync(User, id);
+        TempData[sonuc.Basarili ? "Basari" : "Hata"] = sonuc.Mesaj;
+        return RedirectToAction(nameof(Detay), new { id });
     }
 
     private async Task<RandevuOlusturModel> FormAsync(RandevuOlusturModel model)

@@ -28,4 +28,4 @@ Admin hekim ekler. Her hekimin giriş hesabı, uzmanlık alanı, verebildiği hi
 
 ## Randevu
 
-Üye hayvanını, hizmeti ve tarihi seçer. Sistem hekimin müsaitliğini ve hizmet süresini hesaba katarak boş saatleri gösterir. Dolu saate randevu alınamaz. Yeni randevu Bekliyor durumunda oluşur.
+Üye hayvanını, hizmeti ve tarihi seçer. Sistem hekimin müsaitliğini ve hizmet süresini hesaba katarak boş saatleri gösterir. Dolu saate randevu alınamaz. Yeni randevu Bekliyor durumunda oluşur. İlgili hekim veya admin randevuyu onaylar ya da reddeder. Onaylanan randevuya muayene notu yazılınca durum Tamamlandı olur. Üye, adres çubuğundaki numarayı değiştirerek başkasının randevusunu göremez.

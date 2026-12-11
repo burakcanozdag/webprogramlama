@@ -9,4 +9,37 @@
 <p><strong>Süre:</strong> @Model.SureDakika dakika</p>
 <p><strong>Ücret:</strong> @Model.Ucret.ToString("0.00") TL</p>
 <p><strong>Durum:</strong> @DurumGorunumu.Yazi(Model.Durum)</p>
+@if (!string.IsNullOrWhiteSpace(Model.RedNedeni))
+{
+    <div class="alert alert-danger">Red gerekçesi: @Model.RedNedeni</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.MuayeneNotu))
+{
+    <div class="alert alert-success">Muayene notu: @Model.MuayeneNotu</div>
+}
+<div class="d-flex gap-2 flex-wrap">
+    @if (User.IsInRole("Veteriner") || User.IsInRole("Admin"))
+    {
+        @if (Model.Durum == RandevuDurumu.Bekliyor)
+        {
+            <form method="post" asp-controller="VeterinerPanel" asp-action="Onayla" asp-route-id="@Model.Id">
+                <button class="btn btn-primary" type="submit">Onayla</button>
+            </form>
+        }
+        @if (Model.Durum is RandevuDurumu.Bekliyor or RandevuDurumu.Onaylandi)
+        {
+            <a class="btn btn-outline-danger" asp-controller="VeterinerPanel" asp-action="Reddet" asp-route-id="@Model.Id">Reddet</a>
+        }
+        @if (Model.Durum is RandevuDurumu.Onaylandi or RandevuDurumu.Tamamlandi)
+        {
+            <a class="btn btn-outline-primary" asp-controller="VeterinerPanel" asp-action="Tamamla" asp-route-id="@Model.Id">Muayene notu</a>
+        }
+    }
+    @if (User.IsInRole("Uye") && Model.Durum is RandevuDurumu.Bekliyor or RandevuDurumu.Onaylandi && Model.Baslangic > DateTime.Now)
+    {
+        <form method="post" asp-action="Iptal" asp-route-id="@Model.Id">
+            <button class="btn btn-outline-secondary" type="submit">İptal et</button>
+        </form>
+    }
+</div>
 <a class="btn btn-link" asp-action="Index">Listeye dön</a>

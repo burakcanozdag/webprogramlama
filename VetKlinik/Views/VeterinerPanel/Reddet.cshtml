@@ -1,0 +1,27 @@
+@model ReddetModel
+@{
+    ViewData["Title"] = "Randevuyu reddet";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="kart p-4">
+            <h1 class="h3">Randevuyu reddet</h1>
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Neden" class="form-label"></label>
+                    <textarea asp-for="Neden" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Neden" class="text-danger"></span>
+                </div>
+                <button class="btn btn-danger" type="submit">Reddet</button>
+                <a class="btn btn-link" asp-controller="Randevu" asp-action="Detay" asp-route-id="@Model.Id">Vazgeç</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
