@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Data;
+using VetKlinik.Dtos;
 using VetKlinik.Models;
 
 namespace VetKlinik.Services;
@@ -45,5 +46,25 @@ public class ErisimServisi
             return hayvan;
 
         return null;
+    }
+
+    public async Task<AsiTakvimDto?> AsiTakvimiAsync(ClaimsPrincipal kullanici, int hayvanId)
+    {
+        var hayvan = await HayvanAsync(kullanici, hayvanId, yazma: false);
+        if (hayvan == null)
+            return null;
+
+        var bugun = DateOnly.FromDateTime(DateTime.Today);
+        var gecmis = hayvan.Asilar
+            .OrderByDescending(a => a.YapildigiTarih)
+            .Select(a => new AsiOzetDto(a.Id, a.AsiAdi, a.YapildigiTarih, a.SonrakiDozTarihi, a.Not))
+            .ToList();
+        var yaklasan = hayvan.Asilar
+            .Where(a => a.SonrakiDozTarihi != null && a.SonrakiDozTarihi >= bugun)
+            .OrderBy(a => a.SonrakiDozTarihi)
+            .Select(a => new AsiOzetDto(a.Id, a.AsiAdi, a.YapildigiTarih, a.SonrakiDozTarihi, a.Not))
+            .ToList();
+
+        return new AsiTakvimDto(hayvan.Id, hayvan.Ad, hayvan.Tur, gecmis, yaklasan);
     }
 }

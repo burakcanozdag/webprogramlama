@@ -1,4 +1,10 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿function htmlKacis(deger) {
+  return $("<div>").text(deger == null ? "" : String(deger)).html();
+}
 
-// Write your JavaScript code.
+function paraYaz(tutar) {
+  return Number(tutar).toLocaleString("tr-TR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " TL";
+}

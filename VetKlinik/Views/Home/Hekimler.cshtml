@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Hekimler";
+}
+
+<h1 class="h3">Hekimler</h1>
+<p>Bu liste veritabanına doğrudan değil, <code>GET /api/veterinerler</code> üzerinden gelir.</p>
+<div id="hekimler" class="row g-3"></div>
+
+@section Scripts {
+    <script>
+        $.getJSON("/api/veterinerler")
+            .done(function (liste) {
+                if (!liste.length) {
+                    $("#hekimler").html("<p>Aktif hekim yok.</p>");
+                    return;
+                }
+                liste.forEach(function (hekim) {
+                    $("#hekimler").append(
+                        '<div class="col-md-6"><div class="border rounded p-3 h-100">' +
+                        "<h2 class='h5'>" + htmlKacis(hekim.adSoyad) + "</h2>" +
+                        "<p><strong>Uzmanlık:</strong> " + hekim.uzmanliklar.map(htmlKacis).join(", ") + "</p>" +
+                        "<p><strong>Hizmetler:</strong> " + hekim.hizmetler.map(htmlKacis).join(", ") + "</p>" +
+                        "<p class='mb-0 text-secondary'>" + hekim.musaitlik.map(htmlKacis).join("<br>") + "</p>" +
+                        "</div></div>"
+                    );
+                });
+            })
+            .fail(function () {
+                $("#hekimler").html("<div class='alert alert-danger'>Hekim listesi alınamadı.</div>");
+            });
+    </script>
+}

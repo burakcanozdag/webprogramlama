@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Ciro raporu";
+}
+
+<h1 class="h3">Hizmet ciro raporu</h1>
+<p>Onaylı ve tamamlanan randevular <code>GET /api/raporlar/hizmet-ciro</code> içindeki LINQ gruplamasıyla gelir.</p>
+<div class="row g-3 align-items-end mb-3">
+    <div class="col-md-3">
+        <label class="form-label" for="bas">Başlangıç</label>
+        <input class="form-control" type="date" id="bas" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="bit">Bitiş</label>
+        <input class="form-control" type="date" id="bit" />
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary" type="button" id="getir">Raporu getir</button>
+    </div>
+</div>
+<div id="raporHata"></div>
+<table class="table">
+    <thead><tr><th>Hizmet</th><th>Randevu</th><th>Ciro</th></tr></thead>
+    <tbody id="ciroGovde"></tbody>
+</table>
+
+@section Scripts {
+    <script>
+        function raporuCiz(satirlar) {
+            const govde = $("#ciroGovde");
+            govde.empty();
+            if (!satirlar.length) {
+                govde.append("<tr><td colspan='3'>Bu aralıkta kayıt yok.</td></tr>");
+                return;
+            }
+            satirlar.forEach(function (satir) {
+                govde.append("<tr><td>" + htmlKacis(satir.hizmetAdi) + "</td><td>" + satir.randevuSayisi + "</td><td>" + paraYaz(satir.ciro) + "</td></tr>");
+            });
+        }
+
+        function yukle() {
+            $("#raporHata").empty();
+            $.getJSON("/api/raporlar/hizmet-ciro", { baslangic: $("#bas").val(), bitis: $("#bit").val() })
+                .done(raporuCiz)
+                .fail(function (xhr) {
+                    const mesaj = xhr.responseJSON && xhr.responseJSON.mesaj ? xhr.responseJSON.mesaj : "Rapor alınamadı.";
+                    $("#raporHata").html("<div class='alert alert-danger'>" + htmlKacis(mesaj) + "</div>");
+                });
+        }
+
+        $("#getir").on("click", yukle);
+        yukle();
+    </script>
+}

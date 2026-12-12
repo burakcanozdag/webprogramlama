@@ -29,3 +29,13 @@ Admin hekim ekler. Her hekimin giriş hesabı, uzmanlık alanı, verebildiği hi
 ## Randevu
 
 Üye hayvanını, hizmeti ve tarihi seçer. Sistem hekimin müsaitliğini ve hizmet süresini hesaba katarak boş saatleri gösterir. Dolu saate randevu alınamaz. Yeni randevu Bekliyor durumunda oluşur. İlgili hekim veya admin randevuyu onaylar ya da reddeder. Onaylanan randevuya muayene notu yazılınca durum Tamamlandı olur. Üye, adres çubuğundaki numarayı değiştirerek başkasının randevusunu göremez.
+
+## REST API
+
+Cevaplar tablo nesnesi değil, DTO'dur.
+
+- `GET /api/veterinerler` tüm hekimleri listeler. Hekimler sayfası bu adresi jQuery ile çağırır.
+- `GET /api/randevular/uygun-hekimler?hizmetId=1&tarih=2026-12-20` seçilen gün ve hizmet için boş hekimleri döner.
+- `GET /api/evcil-hayvanlar/{id}/asilar` aşı geçmişini ve yaklaşan aşıları döner. Başkasının hayvanında 404 gelir.
+- `GET /api/raporlar/hizmet-ciro` admin içindir. LINQ ile hizmete göre randevu sayısı ve ciroyu gruplar.
+- `POST /api/randevular` üye için Bekliyor durumunda randevu açar. Başarılı cevap 201, çakışma 400 döner.
