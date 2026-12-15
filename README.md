@@ -10,7 +10,26 @@ Web Programlama dersi proje ödevi. Veteriner kliniği için randevu ve hasta ta
 
 ## Veritabanı
 
-Kayıtlar SQLite dosyasında durur. Tablolar Entity Framework Core Code First ile oluşturulur. Klinik, hizmet, hekim, evcil hayvan, aşı ve randevu tabloları bu adımda eklendi.
+Kayıtlar SQLite dosyasında durur. Tablolar Entity Framework Core Code First ile oluşturulur.
+
+```mermaid
+erDiagram
+    Klinik ||--o{ KlinikCalismaSaati : saat
+    Klinik ||--o{ Hizmet : sunar
+    Klinik ||--o{ VeterinerHekim : calistirir
+    VeterinerHekim ||--o{ VeterinerUzmanlik : uzmanlik
+    VeterinerHekim ||--o{ VeterinerMusaitlik : musaitlik
+    VeterinerHekim ||--o{ VeterinerHizmet : verir
+    Hizmet ||--o{ VeterinerHizmet : secilir
+    UygulamaKullanicisi ||--o| VeterinerHekim : giris
+    UygulamaKullanicisi ||--o{ EvcilHayvan : sahip
+    EvcilHayvan ||--o{ AsiKaydi : asi
+    EvcilHayvan ||--o{ Randevu : randevu
+    Hizmet ||--o{ Randevu : hizmet
+    VeterinerHekim ||--o{ Randevu : hekim
+```
+
+Kimlik tabloları `AspNetUsers` ve `AspNetRoles` içindedir. Roller Admin, Veteriner ve Uye'dir.
 
 ## Hesaplar
 
@@ -42,6 +61,28 @@ Cevaplar tablo nesnesi değil, DTO'dur.
 - `GET /api/raporlar/hizmet-ciro` admin içindir. LINQ ile hizmete göre randevu sayısı ve ciroyu gruplar.
 - `POST /api/randevular` üye için Bekliyor durumunda randevu açar. Başarılı cevap 201, çakışma 400 döner.
 
+Hatalı tarih isteği:
+
+`GET /api/randevular/uygun-hekimler?hizmetId=1&tarih=15.12.2026`
+
+Durum kodu 400. Cevap:
+
+```json
+{ "mesaj": "tarih yyyy-MM-dd biçiminde olmalı." }
+```
+
+Dolu saate oluşturma isteği:
+
+```json
+{ "hayvanId": 1, "hizmetId": 1, "veterinerId": 1, "baslangic": "2026-12-16T09:00:00" }
+```
+
+Çakışırsa durum kodu 400. Cevap:
+
+```json
+{ "mesaj": "Bu saat, hizmet süresi kadar yer kaplayan başka bir randevu ile çakışıyor." }
+```
+
 ## MCP
 
 Uç: `http://localhost:5293/mcp`
@@ -52,3 +93,21 @@ Anahtarsız istek kabul edilmez. Giriş yaptıktan sonra MCP anahtarı sayfasın
 - `uygun_saatler`
 - `asi_takvimi`
 - `randevu_olustur` (Bekliyor durumunda randevu yazar)
+
+## Ekran görüntüleri
+
+Ana sayfa:
+
+![PetHeal ana sayfa](ana-sayfa.png)
+
+Randevu alma:
+
+![Randevu alma](randevu.png)
+
+Ciro raporu:
+
+![Ciro raporu](ciro.png)
+
+MCP Inspector'da Boncuk'un aşı takvimi:
+
+![MCP aşı takvimi](mcp.png)
