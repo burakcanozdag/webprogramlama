@@ -67,4 +67,22 @@ public class ErisimServisi
 
         return new AsiTakvimDto(hayvan.Id, hayvan.Ad, hayvan.Tur, gecmis, yaklasan);
     }
+
+    public async Task<List<AsiTakvimDto>> AsiTakvimiAdaGoreAsync(ClaimsPrincipal kullanici, string hayvanAdi)
+    {
+        var ad = hayvanAdi.Trim().ToLower();
+        var hayvanlar = await Hayvanlar(kullanici)
+            .Include(h => h.Asilar)
+            .Where(h => h.Ad.ToLower() == ad)
+            .ToListAsync();
+
+        var sonuc = new List<AsiTakvimDto>();
+        foreach (var hayvan in hayvanlar)
+        {
+            var takvim = await AsiTakvimiAsync(kullanici, hayvan.Id);
+            if (takvim != null)
+                sonuc.Add(takvim);
+        }
+        return sonuc;
+    }
 }

@@ -485,6 +485,7 @@ $RECYCLE.BIN/
 *.db
 *.db-shm
 *.db-wal
+mcp-anahtarlari.local.txt
 
 
 VetKlinik/wwwroot/uploads/hayvanlar/*

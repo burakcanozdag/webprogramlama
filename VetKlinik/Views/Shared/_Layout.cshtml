@@ -1,97 +1,57 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - VetKlinik</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - PetHeal</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/VetKlinik.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">VetKlinik</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Hekimler">Hekimler</a>
-                        </li>
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="KlinikYonetim" asp-action="Duzenle">Klinik</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Hizmet" asp-action="Index">Hizmetler</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="VeterinerYonetim" asp-action="Index">Hekim yönetimi</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Rapor" asp-action="Ciro">Ciro</a>
-                            </li>
-                        }
-                        @if (User.IsInRole("Uye") || User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="EvcilHayvan" asp-action="Index">Hayvanlarım</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Randevu" asp-action="Index">Randevular</a>
-                            </li>
-                        }
-                        @if (User.IsInRole("Uye"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Randevu" asp-action="Olustur">Randevu al</a>
-                            </li>
-                        }
-                        @if (User.IsInRole("Veteriner") || User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="VeterinerPanel" asp-action="Index">Onaylar</a>
-                            </li>
-                        }
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <span class="nav-link text-dark">@(User.FindFirst("AdSoyad")?.Value ?? User.Identity.Name)</span>
-                            </li>
-                            <li class="nav-item">
-                                <form method="post" asp-controller="Hesap" asp-action="Cikis">
-                                    <button class="btn btn-link nav-link text-dark" type="submit">Çıkış</button>
-                                </form>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Giris">Giriş</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    <div class="kabuk">
+        <aside class="yan">
+            <a class="marka" asp-controller="Home" asp-action="Index"><span class="marka-kare">+</span>PetHeal</a>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Ana sayfa</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Hekimler">Hekimler</a></li>
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="KlinikYonetim" asp-action="Duzenle">Klinik</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="VeterinerYonetim" asp-action="Index">Hekim yönetimi</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Rapor" asp-action="Ciro">Ciro</a></li>
+                }
+                @if (User.IsInRole("Uye") || User.IsInRole("Admin"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="EvcilHayvan" asp-action="Index">Hayvanlarım</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Randevu" asp-action="Index">Randevular</a></li>
+                }
+                @if (User.IsInRole("Uye"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Randevu" asp-action="Olustur">Randevu al</a></li>
+                }
+                @if (User.IsInRole("Veteriner") || User.IsInRole("Admin"))
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="VeterinerPanel" asp-action="Index">Onaylar</a></li>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hesap" asp-action="McpAnahtar">MCP anahtarı</a></li>
+                    <li class="nav-item"><span class="nav-link">@(User.FindFirst("AdSoyad")?.Value ?? User.Identity.Name)</span></li>
+                    <li class="nav-item">
+                        <form method="post" asp-controller="Hesap" asp-action="Cikis">
+                            <button class="btn btn-link nav-link" type="submit">Çıkış</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hesap" asp-action="Giris">Giriş</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a></li>
+                }
+            </ul>
+        </aside>
+        <div class="icerik">
             @if (TempData["Basari"] is string basari)
             {
                 <div class="alert alert-success">@basari</div>
@@ -100,15 +60,11 @@
             {
                 <div class="alert alert-danger">@hata</div>
             }
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - VetKlinik - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <main>
+                @RenderBody()
+            </main>
         </div>
-    </footer>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,4 +1,6 @@
-# PatiPark Veteriner Kliniği
+# PetHeal Veteriner Kliniği
+
+GitHub: https://github.com/burakcanozdag/webprogramlama
 
 Öğrenci numarası: B241210097
 Ad soyad: Burak Can Özdağ
@@ -39,3 +41,14 @@ Cevaplar tablo nesnesi değil, DTO'dur.
 - `GET /api/evcil-hayvanlar/{id}/asilar` aşı geçmişini ve yaklaşan aşıları döner. Başkasının hayvanında 404 gelir.
 - `GET /api/raporlar/hizmet-ciro` admin içindir. LINQ ile hizmete göre randevu sayısı ve ciroyu gruplar.
 - `POST /api/randevular` üye için Bekliyor durumunda randevu açar. Başarılı cevap 201, çakışma 400 döner.
+
+## MCP
+
+Uç: `http://localhost:5293/mcp`
+
+Anahtarsız istek kabul edilmez. Giriş yaptıktan sonra MCP anahtarı sayfasından anahtar üretilir. Araçlar sayfa ve REST API ile aynı randevu servisini kullanır ve yalnız anahtarın sahibinin verisini döner.
+
+- `hizmetleri_listele`
+- `uygun_saatler`
+- `asi_takvimi`
+- `randevu_olustur` (Bekliyor durumunda randevu yazar)

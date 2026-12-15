@@ -1,0 +1,30 @@
+@model McpSayfaModel
+@{
+    ViewData["Title"] = "MCP anahtarı";
+}
+
+<h1 class="h3">MCP anahtarı</h1>
+<p>Yapay zekâ istemcisi bu anahtarla yalnızca senin verini görür.</p>
+<div class="border rounded-4 p-4 bg-white">
+    <p><strong>Uç:</strong> <code>@Model.UcunAdresi</code></p>
+    <p><strong>Başlık:</strong> <code>Authorization: Bearer &lt;anahtar&gt;</code></p>
+    @if (Model.OnEk != null)
+    {
+        <p>Kayıtlı anahtar: <code>@Model.OnEk…</code> · @Model.Olusturma?.ToString("dd.MM.yyyy HH:mm")</p>
+    }
+    else
+    {
+        <p>Henüz anahtarın yok.</p>
+    }
+    @if (!string.IsNullOrEmpty(Model.YeniAnahtar))
+    {
+        <div class="alert alert-warning">
+            Anahtarı şimdi kopyala. Sayfa yenilenince bir daha gösterilmez.
+            <div class="mt-2 text-break"><code>@Model.YeniAnahtar</code></div>
+        </div>
+    }
+    <form method="post" asp-action="McpAnahtarYenile">
+        <button class="btn btn-pet" type="submit">Yeni anahtar üret</button>
+    </form>
+    <p class="mt-3 mb-0">Araçlar: <code>hizmetleri_listele</code>, <code>uygun_saatler</code>, <code>asi_takvimi</code>, <code>randevu_olustur</code>.</p>
+</div>

@@ -1,8 +1,36 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Ana sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="pet-hero">
+    <div>
+        <p class="pet-kicker">Serdivan / Sakarya</p>
+        <h1>PetHeal</h1>
+        <p class="lead">Küçük dostların muayene, aşı ve randevu takibi tek klinikte.</p>
+        <div class="d-flex gap-2 flex-wrap">
+            @if (User.IsInRole("Uye"))
+            {
+                <a class="btn btn-pet" asp-controller="Randevu" asp-action="Olustur">Randevu al</a>
+            }
+            else if (User.Identity?.IsAuthenticated != true)
+            {
+                <a class="btn btn-pet" asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a>
+                <a class="btn btn-outline-dark" asp-controller="Hesap" asp-action="Giris">Giriş</a>
+            }
+            <a class="btn btn-outline-dark" asp-controller="Home" asp-action="Hekimler">Hekimler</a>
+        </div>
+    </div>
+    <aside class="pet-yan-kart">
+        <h2 class="h5">Bugün klinikte</h2>
+        <ul class="list-unstyled mb-0">
+            <li>Muayene ve aşı</li>
+            <li>Hekim onayı</li>
+            <li>Aşı takvimi</li>
+        </ul>
+    </aside>
+</section>
+<div class="row g-3 mt-1">
+    <div class="col-md-4"><article class="pet-adim"><span>01</span><h2 class="h6">Hayvanını kaydet</h2><p>Tür, ırk ve aşılar tek kartta.</p></article></div>
+    <div class="col-md-4"><article class="pet-adim"><span>02</span><h2 class="h6">Saat seç</h2><p>Dolu aralıklar hizmet süresiyle kapanır.</p></article></div>
+    <div class="col-md-4"><article class="pet-adim"><span>03</span><h2 class="h6">Onay bekle</h2><p>Hekim onaylar ve muayene notu yazar.</p></article></div>
 </div>

@@ -1,31 +1,133 @@
-html {
-  font-size: 14px;
+:root {
+  --ink: #1d2433;
+  --navy: #1e2a3d;
+  --coral: #e15b4c;
+  --mist: #eef1f6;
+  --line: #e3e7ef;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
+html, body {
   min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: "Segoe UI", sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.kabuk {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.yan {
+  background: var(--navy);
+  color: #f4f6fa;
+  padding: 1.3rem 1rem 1.5rem;
+}
+
+.marka {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 1.4rem;
+}
+
+.marka-kare {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--coral);
+  display: grid;
+  place-items: center;
+}
+
+.yan .nav-link,
+.yan .btn-link {
+  color: #d7deea;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.yan .nav-link:hover,
+.yan .nav-link:focus,
+.yan .btn-link:hover {
+  background: rgba(255, 255, 255, .08);
+  color: white;
+}
+
+.icerik {
+  padding: 1.6rem 1.8rem 2.2rem;
+}
+
+.pet-hero {
+  display: grid;
+  grid-template-columns: 1.5fr .7fr;
+  gap: 1.2rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 2rem;
+}
+
+.pet-kicker {
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--coral);
+  font-size: .78rem;
+  margin-bottom: .3rem;
+}
+
+.pet-hero h1 {
+  font-size: 3rem;
+  margin: 0 0 .4rem;
+}
+
+.pet-yan-kart,
+.pet-adim {
+  background: #f7f8fb;
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.pet-adim {
+  background: white;
+  border: 1px solid var(--line);
+  height: 100%;
+}
+
+.pet-adim span {
+  color: var(--coral);
+  font-weight: 700;
+}
+
+.btn-pet {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: white;
+}
+
+.btn-pet:hover,
+.btn-pet:focus {
+  background: #c94b3e;
+  border-color: #c94b3e;
+  color: white;
+}
+
+.table {
+  background: white;
+}
+
+@media (max-width: 860px) {
+  .kabuk,
+  .pet-hero {
+    grid-template-columns: 1fr;
+  }
 }

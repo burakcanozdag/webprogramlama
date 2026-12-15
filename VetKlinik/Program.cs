@@ -1,6 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using ModelContextProtocol.AspNetCore;
 using VetKlinik.Data;
+using VetKlinik.Mcp;
 using VetKlinik.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,6 +30,18 @@ builder.Services.AddScoped<IUserClaimsPrincipalFactory<UygulamaKullanicisi>, Uyg
 builder.Services.AddScoped<RolTohumu>();
 builder.Services.AddScoped<VetKlinik.Services.ErisimServisi>();
 builder.Services.AddScoped<VetKlinik.Services.RandevuServisi>();
+builder.Services.AddScoped<VetKlinik.Services.McpAnahtarServisi>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddAuthentication()
+    .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, McpAnahtarAuthHandler>("McpAnahtar", null);
+builder.Services.AddCors(secenek =>
+{
+    secenek.AddPolicy("Mcp", politika =>
+        politika.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
+});
+builder.Services.AddMcpServer()
+    .WithHttpTransport(secenek => secenek.SessionMode = HttpServerSessionMode.Stateless)
+    .WithToolsFromAssembly();
 builder.Services.ConfigureApplicationCookie(secenek =>
 {
     secenek.LoginPath = "/Hesap/Giris";
@@ -54,6 +69,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
+app.UseCors("Mcp");
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -64,5 +80,9 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+app.MapMcp("/mcp").RequireAuthorization(new AuthorizeAttribute
+{
+    AuthenticationSchemes = "McpAnahtar"
+});
 
 app.Run();

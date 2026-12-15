@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using VetKlinik.Models;
+using VetKlinik.Services;
 using VetKlinik.ViewModels;
 
 namespace VetKlinik.Controllers;
@@ -10,11 +12,16 @@ public class HesapController : Controller
 {
     private readonly UserManager<UygulamaKullanicisi> _kullanicilar;
     private readonly SignInManager<UygulamaKullanicisi> _giris;
+    private readonly McpAnahtarServisi _anahtarlar;
 
-    public HesapController(UserManager<UygulamaKullanicisi> kullanicilar, SignInManager<UygulamaKullanicisi> giris)
+    public HesapController(
+        UserManager<UygulamaKullanicisi> kullanicilar,
+        SignInManager<UygulamaKullanicisi> giris,
+        McpAnahtarServisi anahtarlar)
     {
         _kullanicilar = kullanicilar;
         _giris = giris;
+        _anahtarlar = anahtarlar;
     }
 
     [HttpGet]
@@ -85,4 +92,30 @@ public class HesapController : Controller
     }
 
     public IActionResult ErisimYok() => View();
+
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> McpAnahtar()
+    {
+        var id = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+        var kayit = await _anahtarlar.KayitAsync(id);
+        return View(new McpSayfaModel
+        {
+            OnEk = kayit?.OnEk,
+            Olusturma = kayit?.Olusturma,
+            YeniAnahtar = TempData["YeniAnahtar"] as string,
+            UcunAdresi = $"{Request.Scheme}://{Request.Host}/mcp"
+        });
+    }
+
+    [Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> McpAnahtarYenile()
+    {
+        var id = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+        TempData["YeniAnahtar"] = await _anahtarlar.YenileAsync(id);
+        TempData["Basari"] = "Yeni MCP anahtarı oluşturuldu. Bu ekrandan çıkınca bir daha gösterilmez.";
+        return RedirectToAction(nameof(McpAnahtar));
+    }
 }

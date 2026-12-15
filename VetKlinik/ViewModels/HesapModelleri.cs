@@ -2,6 +2,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace VetKlinik.ViewModels;
 
+public class McpSayfaModel
+{
+    public string? OnEk { get; set; }
+    public DateTime? Olusturma { get; set; }
+    public string? YeniAnahtar { get; set; }
+    public string UcunAdresi { get; set; } = "";
+}
+
 public class GirisModel
 {
     [Required(ErrorMessage = "E-posta zorunludur.")]

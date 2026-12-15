@@ -46,12 +46,20 @@ public class RolTohumu
             await _kullanicilar.AddToRoleAsync(admin, "Admin");
         }
 
-        if (await _db.Klinikler.AnyAsync())
+        var mevcut = await _db.Klinikler.FirstOrDefaultAsync();
+        if (mevcut != null)
+        {
+            if (mevcut.Ad.Contains("PatiPark"))
+            {
+                mevcut.Ad = "PetHeal Veteriner Kliniği";
+                await _db.SaveChangesAsync();
+            }
             return;
+        }
 
         var klinik = new Klinik
         {
-            Ad = "PatiPark Veteriner Kliniği",
+            Ad = "PetHeal Veteriner Kliniği",
             Adres = "Atatürk Bulvarı No: 10, Serdivan / Sakarya",
             Telefon = "0264 000 00 00",
             Eposta = "iletisim@patipark.local",
